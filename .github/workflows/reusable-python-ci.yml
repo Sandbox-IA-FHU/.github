@@ -142,7 +142,7 @@ jobs:
           hors_zone=$(git ls-files \
             '*.csv' '*.tsv' '*.parquet' '*.xlsx' '*.xls' \
             '*.db' '*.sqlite' '*.sqlite3' \
-            | grep -v '^evaluations/jeux/' || true)
+            | grep -vE '^(evaluations/jeux/|apps/chatbot/agents/[^/]+/cas/)' || true)
           if [ -n "$hors_zone" ]; then
             echo "::error::Fichiers de données hors de evaluations/jeux/ :"
             echo "$hors_zone"
